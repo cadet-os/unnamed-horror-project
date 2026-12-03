@@ -1,12 +1,37 @@
 [gd_scene format=3 uid="uid://bt66g3xxn8my4"]
 
 [ext_resource type="Script" uid="uid://cwx4gca3v1sck" path="res://scripts/player.gd" id="1_hqtel"]
+[ext_resource type="Texture2D" uid="uid://bkefum3yprl51" path="res://assets/sprites/spritesheet.png" id="2_smehm"]
 [ext_resource type="Texture2D" uid="uid://e53kslcoqb5n" path="res://assets/sprites/player-idle.png" id="2_sweqy"]
 [ext_resource type="Texture2D" uid="uid://et8jyyqp41eb" path="res://assets/sprites/player-move-1.png" id="3_2hs0m"]
 [ext_resource type="Texture2D" uid="uid://fn8rovmkow6x" path="res://assets/sprites/player-move-2.png" id="4_1jxqw"]
 [ext_resource type="Texture2D" uid="uid://dnyvjj47maueu" path="res://assets/sprites/player profile.png" id="5_qlg0r"]
 [ext_resource type="Script" uid="uid://d3qc1k4uh1jbn" path="res://scripts/pause_btn.gd" id="6_tuyoq"]
 [ext_resource type="Script" uid="uid://djn3wuqimqhc2" path="res://scripts/pause_panel.gd" id="7_fjrip"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d2wvv"]
+atlas = ExtResource("2_smehm")
+region = Rect2(258, 129, 129, 129)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3v2ag"]
+atlas = ExtResource("2_smehm")
+region = Rect2(129, 129, 129, 129)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jej6c"]
+atlas = ExtResource("2_smehm")
+region = Rect2(0, 129, 129, 129)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f1ej7"]
+atlas = ExtResource("2_smehm")
+region = Rect2(258, 0, 129, 129)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ur7pv"]
+atlas = ExtResource("2_smehm")
+region = Rect2(129, 0, 129, 129)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y4r1p"]
+atlas = ExtResource("2_smehm")
+region = Rect2(0, 0, 129, 129)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_quvqs"]
 animations = [{
@@ -16,6 +41,34 @@ animations = [{
 }],
 "loop": 1,
 "name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_d2wvv")
+}, {
+"duration": 0.7,
+"texture": SubResource("AtlasTexture_3v2ag")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jej6c")
+}, {
+"duration": 0.8,
+"texture": SubResource("AtlasTexture_f1ej7")
+}],
+"loop": 1,
+"name": &"player_baton",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ur7pv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y4r1p")
+}],
+"loop": 1,
+"name": &"shoot",
 "speed": 5.0
 }, {
 "frames": [{
@@ -33,16 +86,26 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_dqkch"]
 radius = 26.019224
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lyqb1"]
+content_margin_left = 15.0
+content_margin_top = 20.0
+content_margin_right = 15.0
+content_margin_bottom = 20.0
+bg_color = Color(0, 0, 0, 0.20784314)
+
 [node name="player" type="CharacterBody2D" unique_id=1046588242]
 script = ExtResource("1_hqtel")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1474608847]
 sprite_frames = SubResource("SpriteFrames_quvqs")
-animation = &"walk"
+animation = &"shoot"
+frame_progress = 0.97104496
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1462248109]
 position = Vector2(0, -4)
 shape = SubResource("CircleShape2D_dqkch")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=973513858]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=908600999]
 
@@ -88,7 +151,6 @@ script = ExtResource("6_tuyoq")
 [node name="pause_panel" type="PanelContainer" parent="Camera2D/CanvasLayer/UI" unique_id=342849144]
 unique_name_in_owner = true
 process_mode = 3
-custom_minimum_size = Vector2(320, 275)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -101,6 +163,7 @@ offset_right = 736.0
 offset_bottom = 457.5
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lyqb1")
 script = ExtResource("7_fjrip")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Camera2D/CanvasLayer/UI/pause_panel" unique_id=927352397]
@@ -109,6 +172,7 @@ custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+theme_override_constants/separation = 10
 
 [node name="PAUSED" type="Label" parent="Camera2D/CanvasLayer/UI/pause_panel/VBoxContainer" unique_id=1663364622]
 layout_mode = 2
