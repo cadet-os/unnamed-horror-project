@@ -18,6 +18,16 @@ func _physics_process(_delta):
 		anim.play("walk")
 	else:
 		anim.play("idle")
+		
+	if health <= 0:
+		print("Player Died")
+		get_tree().change_scene_to_file("res://scenes/menus/game_over_menu.tscn")
+		
+# if: press fire weapon, change to firing animation
+	#if Input.is_action_pressed("aim_weapon"):
+		#anim.play("shoot")
+	#if Input.is_action_just_pressed("fire_weapon"):
+		#anim.play("shoot")
 
 func _process(_delta):
 	look_at(get_global_mouse_position())
@@ -26,7 +36,3 @@ func _process(_delta):
 func take_damage(amount):
 	health -= amount
 	print("Health: ", health)
-	if health <= 0:
-		print("Player Died")
-		get_tree().change_scene_to_file("res://scenes/menus/game_over_menu.tscn")
-		

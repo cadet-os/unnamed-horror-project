@@ -2,6 +2,13 @@
 
 [ext_resource type="Script" uid="uid://bc8yhqsv8s8nh" path="res://scripts/main_menu.gd" id="1_xqga4"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h7uc8"]
+content_margin_left = 15.0
+content_margin_top = 20.0
+content_margin_right = 15.0
+content_margin_bottom = 20.0
+bg_color = Color(0, 0, 0, 0.20784314)
+
 [node name="Main Menu" type="Node2D" unique_id=1832802352]
 script = ExtResource("1_xqga4")
 
@@ -15,62 +22,43 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Play" type="Button" parent="CanvasLayer/Btn Manager" unique_id=1321061420]
-custom_minimum_size = Vector2(200, 50)
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/Btn Manager" unique_id=1280924988]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -136.0
-offset_top = 16.0
-offset_right = 128.0
-offset_bottom = 80.0
+offset_left = -100.0
+offset_top = -25.0
+offset_right = 100.0
+offset_bottom = 25.0
 grow_horizontal = 2
 grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 50)
+offset_transform_visual_only = false
+theme_override_styles/panel = SubResource("StyleBoxFlat_h7uc8")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Btn Manager/PanelContainer" unique_id=63906767]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Play" type="Button" parent="CanvasLayer/Btn Manager/PanelContainer/VBoxContainer" unique_id=1321061420]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
 text = "Play"
 
-[node name="Settings" type="Button" parent="CanvasLayer/Btn Manager" unique_id=1708664196]
+[node name="Settings" type="Button" parent="CanvasLayer/Btn Manager/PanelContainer/VBoxContainer" unique_id=1708664196]
 custom_minimum_size = Vector2(200, 50)
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -136.0
-offset_top = 96.0
-offset_right = 128.0
-offset_bottom = 160.0
-grow_horizontal = 2
-grow_vertical = 2
+layout_mode = 2
 text = "Settings"
 
-[node name="Quit" type="Button" parent="CanvasLayer/Btn Manager" unique_id=2086779509]
+[node name="Quit" type="Button" parent="CanvasLayer/Btn Manager/PanelContainer/VBoxContainer" unique_id=2086779509]
 custom_minimum_size = Vector2(200, 50)
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -136.0
-offset_top = 176.0
-offset_right = 128.0
-offset_bottom = 240.0
-grow_horizontal = 2
-grow_vertical = 2
+layout_mode = 2
 text = "Quit"
 
-[node name="txt_quit" type="TextureButton" parent="CanvasLayer/Btn Manager" unique_id=8544402]
-visible = false
-layout_mode = 0
-offset_left = 408.0
-offset_top = 536.0
-offset_right = 672.0
-offset_bottom = 600.0
-
-[connection signal="pressed" from="CanvasLayer/Btn Manager/Play" to="." method="_on_play_pressed"]
-[connection signal="pressed" from="CanvasLayer/Btn Manager/Settings" to="." method="_on_settings_pressed"]
-[connection signal="pressed" from="CanvasLayer/Btn Manager/Quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="CanvasLayer/Btn Manager/PanelContainer/VBoxContainer/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="CanvasLayer/Btn Manager/PanelContainer/VBoxContainer/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="CanvasLayer/Btn Manager/PanelContainer/VBoxContainer/Quit" to="." method="_on_quit_pressed"]
